@@ -95,7 +95,8 @@ end
   { slug: "hardware", title: "Hardware Shop", hub_title: "Hardware", position: 1 },
   { slug: "digital",  title: "Digital Shop",  hub_title: "Digital",  position: 2 },
   { slug: "merch",    title: "Merch Shop",    hub_title: "Merch",    position: 3 },
-  { slug: "games",    title: "Games Shop",    hub_title: "Games",    position: 4 }
+  { slug: "games",    title: "Games Shop",    hub_title: "Games",    position: 4 },
+  { slug: "outpost",  title: "Outpost Shop",  hub_title: "Outpost",  position: 5 }
 ].each do |attrs|
   ShopCategory.find_or_create_by!(slug: attrs[:slug]) do |c|
     c.title = attrs[:title]

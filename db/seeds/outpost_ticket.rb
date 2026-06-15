@@ -15,6 +15,7 @@ outpost_ticket = ShopItem::OutpostTicket.find_or_create_by!(name: "Outpost Ticke
   )
 end
 
-hardware_category = ShopCategory.find_by(slug: "hardware")
-outpost_ticket.shop_categories << hardware_category if hardware_category && !outpost_ticket.shop_categories.include?(hardware_category)
-outpost_ticket.shop_sources    << hq_source        unless outpost_ticket.shop_sources.include?(hq_source)
+outpost_category = ShopCategory.find_by(slug: "outpost")
+# Assign (not append) so re-seeding moves the ticket out of any prior category.
+outpost_ticket.shop_categories = [ outpost_category ] if outpost_category
+outpost_ticket.shop_sources    << hq_source unless outpost_ticket.shop_sources.include?(hq_source)
